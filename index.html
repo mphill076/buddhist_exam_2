@@ -1,0 +1,327 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>THRS 314 Exam 2 Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single centered column on rice paper — ink-wash mountain header with a cinnabar seal, section picker + mode switch, then one working "stage" card. Jade accent, bamboo green for correct, cinnabar for incorrect. */
+:root{
+  --bg:#ECEEE3; --surface:#F7F6EE; --ink:#1E2A24; --muted:#56655B; --line:#C9D2C3;
+  --accent:#2C7A5F; --accent-ink:#F7F6EE; --accent-soft:#DCEADF;
+  --good:#567D22; --good-soft:#E4EDD3; --warn:#9A7417; --warn-soft:#F3EAD0; --bad:#B03A26; --bad-soft:#F5E0D8;
+  --seal:#B03A26; --mist:#2C7A5F; --grain-op:.45;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --fiber:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .35 0 0 0 0 .28 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --display:"EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --body:"Alegreya Sans", "Gill Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111814; --surface:#18211C; --ink:#E4EAE1; --muted:#9AA99F; --line:#2B3A31;
+  --accent:#6BC4A0; --accent-ink:#0D1611; --accent-soft:#1C3228;
+  --good:#9CC566; --good-soft:#1F2D17; --warn:#DDB65A; --warn-soft:#352C14; --bad:#E5826B; --bad-soft:#3A1E18;
+  --seal:#C9533D; --mist:#6BC4A0; --grain-op:.22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111814; --surface:#18211C; --ink:#E4EAE1; --muted:#9AA99F; --line:#2B3A31;
+  --accent:#6BC4A0; --accent-ink:#0D1611; --accent-soft:#1C3228;
+  --good:#9CC566; --good-soft:#1F2D17; --warn:#DDB65A; --warn-soft:#352C14; --bad:#E5826B; --bad-soft:#3A1E18;
+  --seal:#C9533D; --mist:#6BC4A0; --grain-op:.22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--fiber),var(--grain);opacity:var(--grain-op)}
+header{position:relative;display:flex;flex-direction:column;gap:2px;padding-bottom:58px}
+header .title-row{display:flex;align-items:center;gap:14px}
+.seal{flex:none;width:44px;height:44px;border-radius:6px;background:var(--seal);color:var(--surface);display:grid;place-items:center;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:26px;line-height:1;box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 4px var(--surface);transform:rotate(-3deg)}
+.ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:56px;color:var(--mist)}
+.stage{background-color:var(--surface);background-image:var(--grain);border-radius:6px 18px 6px 18px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(30,60,45,.35)}
+.face{background-color:var(--bg);background-image:var(--grain)}
+.face.back{background-image:radial-gradient(120% 90% at 20% 10%,var(--accent-soft),transparent 70%),var(--grain);background-color:var(--surface)}
+.face .term{font-weight:600;letter-spacing:.01em}
+.q,.score .big,.tally strong{font-family:var(--display)}
+.chip,.btn,.opt{border-radius:8px}
+.chip{border-radius:999px}
+.explain,.model{background-image:var(--grain)}
+header h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] .n{color:var(--accent-ink);opacity:.8}
+.chip.ghost{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--muted);padding:9px 18px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 16px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.q{font-family:var(--display);font-size:clamp(20px,3.2vw,24px);line-height:1.3;font-weight:500;margin:0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .k{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.partial{border-color:var(--warn);background:var(--warn-soft)}
+.opt.partial .k{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.answer-box{width:100%;min-height:110px;font:inherit;font-size:15px;line-height:1.5;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.answer-box:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.model{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:0 8px 8px 0}
+.model b{display:block;margin-bottom:4px}
+.grade{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn.g-good{border-color:var(--good);color:var(--good)}
+.btn.g-part{border-color:var(--warn);color:var(--warn)}
+.btn.g-miss{border-color:var(--bad);color:var(--bad)}
+.tally{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.tally span{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted)}
+.tally strong{font-family:var(--display);font-size:34px;line-height:1.1;color:var(--ink)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.explain{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:0 8px 8px 0}
+.explain b{display:block;margin-bottom:2px}
+.explain .cite{margin-top:8px;font-size:13px;color:var(--muted)}
+.src{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.actions.split{justify-content:space-between}
+.card{perspective:1200px;cursor:pointer;min-height:260px;border-radius:12px}
+.card-in{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.card.flipped .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto;background:var(--bg)}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft);border-color:var(--accent)}
+.face .term{font-family:var(--display);font-size:clamp(24px,4.5vw,32px);font-weight:600;line-height:1.2;text-align:center;text-wrap:balance}
+.face .def{font-size:16px;line-height:1.6}
+.face .hint{font-size:12px;color:var(--muted);text-align:center;letter-spacing:.05em;text-transform:uppercase}
+.score{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding:12px 0}
+.score .big{font-family:var(--display);font-size:56px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.missed{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.missed div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.missed b{display:block;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.kbd{font-size:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.card-in,.bar i{transition:none}}
+@media (max-width:480px){.seg button{padding:9px 14px}.face{padding:18px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">THRS 314 · Buddhist Thought and Cultures · Weeks 7–12</div>
+    <div class="title-row"><span class="seal" aria-hidden="true">道</span><h1>Exam 2 Deck</h1></div>
+    <p>Pick one or more sections, then quiz yourself or flip through flashcards.</p>
+    <svg class="ridges" viewBox="0 0 760 56" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 C60 22 110 30 160 18 S260 8 320 24 S430 14 480 26 S600 10 660 22 S730 30 760 20 V56 H0Z" fill="currentColor" opacity=".10"/>
+      <path d="M0 46 C50 34 90 40 140 30 S230 24 290 36 S380 30 440 38 S560 26 620 36 S710 40 760 32 V56 H0Z" fill="currentColor" opacity=".18"/>
+      <path d="M0 52 C70 44 120 48 180 42 S300 40 360 47 S470 42 540 48 S660 42 760 46 V56 H0Z" fill="currentColor" opacity=".30"/>
+    </svg>
+  </header>
+
+  <section class="panel" aria-label="Choose what to study">
+    <div class="row">
+      <span class="label">Sections</span>
+      <div class="chips">
+        <button class="chip ghost" id="selAll" type="button">Select all</button>
+        <button class="chip ghost" id="selNone" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="chips" id="sections"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" id="modeQuiz" aria-pressed="true">Quiz</button>
+        <button type="button" id="modeCards" aria-pressed="false">Flashcards</button>
+        <button type="button" id="modeShort" aria-pressed="false" hidden>Short answer</button>
+      </div>
+      <button class="btn" id="restart" type="button">Shuffle &amp; restart</button>
+    </div>
+  </section>
+
+  <main class="stage" id="stage" aria-live="polite"></main>
+  <p class="kbd">Keyboard: 1–5 to answer · Enter for next · Space to flip a card · ← → to move between cards</p>
+</div>
+
+<script>
+const S = [{"id":"mah","name":"Mahāyāna","full":"Mahāyāna Buddhism and the Experience of Samādhi","cards":[["Mainstream Buddhism","Only one Buddha, Gautama. After his death you learn the concepts and lifestyle by reading/listening to sutras. Goal: extinguish karma and saṃsāra, end rebirth. For most people, karmatic Buddhism is the reality: many lifetimes perfecting the moral precepts (śīla)."],["Wandering / begging","The primary monastic way of life in Mainstream Buddhism."],["Rains retreat","The exception to wandering: you can't beg or wander during the monsoon. Śramaṇas always had some kind of building for the rainy season, and some monks stayed on in the huts after the monsoon ended."],["Lay donors","Lay people who donate to monastics \"change everything,\" leading to monasteries as cities (the Ajanta cave monasteries)."],["First record of Mainstream monasticism","Aśokan inscriptions, 260 BCE; monastery sites can be located on maps."],["What is Mahāyāna?","No separate saṃgha (a faction within the Mainstream saṃgha). First records are Chinese sutra translations (mid-2nd century CE); the word isn't used until the 6th century. It is multiple textual traditions, recognized by how it alters Mainstream frameworks."],["Earliest Mahāyāna source","Wisdom Sutras from Gandhara."],["Two problems Mahāyāna answers","(1) The Buddha dies: who will teach you, especially in a world unlike his? (2) The karmatic path takes ordinary people many lifetimes."],["Nirvanic v. karmatic Buddhism","Nirvanic: annihilation of karma bonds through properly seeing how reality/bodies work. Karmatic: for those not attempting nirvana; moralized karma aiming at rebirth on a better level."],["Darśana","Teaching as sight: how the Indian teacher teaches disciples."],["Parinirvāṇa","Nirvana without \"karmic remainder\"; nirvana after death. It leaves disciples with no bodily relationship to the teacher."],["Stūpa","Originally a funerary mound for the \"very special dead\"; in India, the burial mound of a seated śramaṇa, holding relics. The śramaṇa body is a material of sacral power."],["Why worship a stūpa? (Lotus Sutra)","The stūpa is the body of the Buddha. Sensory (visual) contact with that body is the mode of teaching; his embodied words illuminate the student. The ideal student is the bodhisattva."],["Mainstream v. Mahāyāna meditation","Mainstream: lock the sense doors and use machinic meditation to break identity into parts and recognize impermanence. Mahāyāna: purify and open the sense doors to an awakened aesthetic experience."],["Buddha Field / Pure Land","A hidden paradisiacal world generated by the psychophysical power of the Buddha's body; \"in the West\" but also of the heavens; experienced by bodhisattvas with purified sense doors."],["The invention of heaven","A response to the \"gangsterism of kingship\": the state's injustice vs. the promise of heavenly justice. Mahāyāna and Tantra bridge heaven and earth instead of cycling through rebirths."],["Samādhi","Meditation as visualization practice (visualizing heaven). Osto asks: is a samādhi purely psychological, or an actual place/realm? Osto: visions or single-pointed concentration of the mind; spiritual cultivation or cognitive perfection."],["Pure Land Sutra shifts","Preacher: Śākyamuni → Amitāyus. Audience: Mainstream monastics → Pure Land audience. Setting: Śrāvastī → a parallel-universe Buddha Field. Time: the present → measureless time."],["Paradise across the Silk Road","A trans-cultural concept in the 1st millennium CE: a heavenly world, invisible but present behind everyday reality, as a commentary on state and society."],["Awakening as aesthetic intensity","Mahāyāna awakening as a \"psychedelic Pure Land\"; Mahāyāna aesthetics as a prelude to Tantra."]],"sa":[],"quiz":[["In Mainstream Buddhism, how many Buddhas are there?",["One, Gautama","Countless, one per world system","Two, Gautama and Amitāyus","None until the next age"],0,"Mainstream Buddhism has only one Buddha; after his death you learn from sutras.||Mahāyāna, p. 5"],["The rains retreat is best described as:",["The exception to wandering, because you can't beg or wander in the monsoon","A festival marking the Buddha's birth","A Tantric initiation ritual","The first Mahāyāna monastery"],0,"Wandering was essential practice; the monsoon forced monks into huts.||Mahāyāna, p. 7"],["According to lecture, what \"changes everything\" for Buddhist monastics?",["Lay donors","The Aśokan inscriptions","Chinese translations","The Lotus Sutra"],0,"Donations let monasteries grow into cities, like the Ajanta caves.||Mahāyāna, pp. 10–11"],["The first record of Mainstream monasticism is:",["Aśokan inscriptions, 260 BCE","Chinese sutra translations, 2nd century CE","Wisdom Sutras from Gandhara","The Tale of Heike"],0,"Mainstream monastery sites can be located on maps.||Mahāyāna, p. 14"],["The first records of something like \"Mahāyāna\" are:",["Monastery records from Ajanta","Sutra translations into Chinese, mid-2nd century CE","Aśokan inscriptions","Japanese zuihitsu"],1,"The word \"Mahāyāna\" itself isn't used until the 6th century.||Mahāyāna, p. 13"],["Was there a separate Mahāyāna saṃgha?",["Yes, founded by Aśoka","Yes, in Gandhara","No; it seems to be a faction within the Mainstream saṃgha","No; Mahāyāna rejected all monks"],2,"Mahāyāna is recognized by how it alters Mainstream frameworks.||Mahāyāna, p. 13"],["\"Nirvanic\" Buddhism means:",["Moralized karma aimed at a better rebirth","Annihilation of karma bonds through properly seeing how reality/bodies work","Visualizing the Pure Land","Worshipping stūpas"],1,"Moralized karma aimed at a better rebirth is karmatic Buddhism.||Mahāyāna, p. 17"],["Parinirvāṇa is:",["Rebirth in the Pure Land","Nirvana without \"karmic remainder,\" nirvana after death","The rains retreat","A Tantric mandala"],1,"After the parinirvāṇa, disciples have no bodily relationship with their teacher.||Mahāyāna, pp. 22, 24"],["A stūpa was originally:",["A funerary mound for the \"very special dead\"","A royal palace","A rains-retreat hut","A mandala painting"],0,"In India, stūpas were burial mounds of seated śramaṇas holding relics.||Mahāyāna, pp. 27–29"],["In the Lotus Sutra, the stūpa is:",["A symbol of the state","The body of the Buddha, which teaches through sensory (visual) contact","A place to store sutras","A home for wandering monks"],1,"The ideal student who can receive this teaching is the bodhisattva.||Mahāyāna, p. 32"],["How does Mahāyāna meditation differ from Mainstream meditation?",["Mainstream opens the sense doors; Mahāyāna closes them","Mainstream closes the sense doors; Mahāyāna purifies and opens them to aesthetic experience","Both close the sense doors","Neither involves the senses"],1,"The Buddha Field is experienced through heightened aesthetic experience.||Mahāyāna, p. 59"],["In the Pure Land Sutra, who is preaching?",["Only the Mainstream monks","From the historical Buddha Śākyamuni to Amitāyus","Kamo no Chōmei","A Tantric guru"],1,"The setting shifts from Śrāvastī to a parallel-universe Buddha Field.||Mahāyāna, p. 51"],["Lecture frames the invention of heaven as a response to:",["The \"gangsterism of kingship\" and the injustice of the state","The Kamakura civil wars","Daoist philosophy","Brahmanical purity rules"],0,"Heaven promises a justice the state does not provide.||Mahāyāna, pp. 41–42"],["What is the earliest Mahāyāna source?",["Wisdom Sutras from Gandhara","The Lotus Sutra","The Pure Land Sutra","The Mahāparinirvāṇa Sutra"],0,"Lecture names the Gandharan Wisdom Sutras as the earliest source.||Mahāyāna, p. 15"]]},{"id":"tan","name":"Tantra","full":"Tantra and Bodily Awakening as a Hyper-sensual Experience","cards":[["Tantric Buddhism","A radical embrace of (return to) the body as THE ONLY vehicle for awakening, because the body is the seat of desire: tantric sex, violence, animality, death, and transforming bodies. The awakened body is a divine body, your own inner divine status."],["Mandala, definition 1","A representation of political realities, reshaped to be a political ideal."],["Mandala, definition 2","A ritual technology for manifesting the body of a Buddha/divine being; a map of the hidden tantric body within you."],["Features of a mandala","Literally a \"circle\"; deity at the center with a consort; concentric circles or squares; gated/walled cities; supporting deities with political meaning."],["Three views of nirvana","Mainstream: unclear where nirvana is; awakening as running away from saṃsāra. Mahāyāna: a hidden world, the Buddha's body as a space/womb; ignoring saṃsāra for a new sensory experience. Tantra: a hidden body that transfigures saṃsāra; running back toward it with bodily renewal."],["Daoism's appeal for Tantra","Daoism sees the divine as present within bodily experience, hidden in a materiality beneath everyday life. Mahāyāna and Tantra reach China in the 1st century CE and Japan in the 6th century CE."],["Age of pan-Indian empires (400 BCE–600 CE)","Maurya (4th–2nd c. BCE), Kuṣāṇa (1st–4th c. CE), Gupta (4th–6th c. CE). The king is first a dispenser of justice (justice as social control), second a military conqueror."],["Gupta state","Relatively weak; competed with the Vākāṭakas and Kuṣāṇas; relied on land grants to open uncultivated land for agriculture."],["Brahmins (Tantra lecture)","Claim to inherit Vedic sacrifice and mantras, but repackaged ritual into the caste system. Their purity system is a form of intensive social control; they act as surrogates for the empire."],["Brahmin migration","During the Gupta period Brahmins left the Ganges flood plain for uncultivated areas. Their ritual expertise was linked to agricultural success; they Brahmanized local tribes into the caste system as agricultural labor."],["Caste system (Brahmanical list)","Brahmins (priests), Kṣatriyas (warriors/kings), Vaiśyas (merchants, landholding farmers), Śūdras (landless laborers), Caṇḍālas (deemed impure for outsider tribal identities). The list comes from Brahmin elites and is not historically reliable."],["Caṇḍāla (outcaste)","Tribal peoples absorbed into the caste system as impure. In Tantra they become masters over spaces of impurity, especially the charnel ground, and are sought out by post-Gupta rulers as sorcerers."],["Post-Gupta politics: four perspectives","(1) Feudalization: small competing entities with new lineages. (2) Segmentary state: too weak for large armies, rules by ritual power. (3) Castelization: defending one's own territory. (4) Ruler identified with a god, from anxiety about legitimacy."],["Chamuṇḍā","Goddess showing the reversal of impurity: the impure as transmitters of magical control over dark forces. Stands on a corpse; skull bowl, necklace of heads, weapons of war, hungry ghosts."],["Kali Yuga","An age of cosmic/political decline. Tantric Buddhism responds with \"stronger Buddha medicine\": a more immediate, worldly experience of awakening."],["Justifications for Tantric practice","Awakening for all, not just monastics; awakening in this life and body; experiencing impermanence should change sensory experience; extends the Mahāyāna impulse to experience the Buddha's body. Goal: experience the world as the Buddha, by ritually identifying your senses with the deity's."],["The body as ritual machine","Magic/ritual is a matter of nature, not belief. The world is a machine of gears and levers manipulated through bodily gesture."],["Maṇḍala state","God at the center, walls protecting the god, protectors at the periphery. Local kings identify with their own tantric god, and even kings submit to their guru."],["Tantric view of awakening","Nirvanic emptiness is already within us; the tantric deity swallows the whole world system and all Pure Lands; the practitioner is already awakened."]],"sa":[],"quiz":[["Tantric Buddhism treats the body as:",["An obstacle to be escaped","The only vehicle for awakening, because it is the seat of desire","Irrelevant to awakening","Something to purify through fasting"],1,"Tantra is always described in visceral, bodily terms.||Tantra, p. 5"],["What are the two definitions of a mandala?",["A political ideal, and a ritual technology for manifesting the body of a Buddha/deity","A funerary mound, and a relic box","A sutra, and a monastery","A Daoist mountain, and a hermit hut"],0,"The mandala is both a political map and a map of the hidden tantric body.||Tantra, p. 7"],["In Tantra, nirvana is understood as:",["Running away from saṃsāra","A hidden world inside the Buddha's body","A hidden body that transfigures saṃsāra","An extinguished flame with no location"],2,"Running away from saṃsāra is Mainstream; a hidden world inside the Buddha's body is Mahāyāna.||Tantra, p. 6"],["In Mahāyāna, nirvana is understood as:",["A hidden world, the Buddha's body as a space/womb your body occupies","A hidden body that transfigures saṃsāra","Running away from saṃsāra","Ritual purity"],0,"The Buddha Field is world-like but aesthetically superior.||Tantra, p. 6"],["How did the Gupta state control territory outside its heartland?",["A large standing army","Land grants","Monasteries","Trade guilds"],1,"Land grants opened uncultivated land for agriculture.||Tantra, p. 21"],["According to the Tantra lecture, the Brahmins:",["Rejected the caste system","Repackaged ritual traditions into the caste system as intensive social control","Were wandering śramaṇas","Founded Tantric Buddhism"],1,"They acted as surrogates for the empire.||Tantra, p. 24"],["Caṇḍālas were:",["Warriors and kings","Merchants and landholding farmers","Castes deemed impure because of their outsider tribal identities","Priests"],2,"Absorbed tribal peoples were placed outside the purity system.||Tantra, p. 41"],["What role do outcastes play in Tantric Buddhism?",["They are barred from all ritual","Masters over spaces of impurity, sought out by rulers as sorcerers","Tax collectors for the Guptas","Monastic donors"],1,"In an age of violence, gatekeepers to the world of ghosts rise in value.||Tantra, p. 48"],["Which is NOT one of the four perspectives on post-Gupta politics?",["Feudalization","Segmentary state","Castelization","A strong centralized bureaucracy"],3,"The fourth perspective is the ruler identifying with a god.||Tantra, p. 28"],["A segmentary state rules by:",["Large armies","Ritual power, because it can't muster armies large enough to rule by force","Elections","Monastic law"],1,"Other rulers must see the king as ritually superior.||Tantra, p. 28"],["The goddess Chamuṇḍā is shown standing on:",["A lotus","A corpse","A stūpa","A mountain"],1,"Her imagery reverses impurity into magical power.||Tantra, p. 47"],["The Kali Yuga is:",["An age of cosmic/political decline","The golden age of the Guptas","A Daoist text","The rains retreat"],0,"A fallen age needs \"stronger Buddha medicine.\"||Tantra, p. 52"],["Which is one of the justifications for Tantric practice?",["Awakening should be available to all, in this life and this body","Only monastics can be awakened","Awakening requires endless lifetimes","The senses must be closed"],0,"Waiting endless lifetimes is not acceptable in Tantra.||Tantra, p. 55"],["Why did Daoism make Tantra appealing in East Asia?",["Daoism sees the divine as present within bodily experience, hidden beneath everyday life","Daoism rejected the body","Daoism was a monastic order","Daoism banned rituals"],0,"Tantra builds on the Mahāyāna idea of seeking awakening through the senses.||Tantra, p. 4"]]},{"id":"jap","name":"Japanese Buddhism","full":"Medieval Japanese Reinterpretations of Impermanence","cards":[["Mainstream view of impermanence","A negative value and a reason to distrust the world and sensory experience: analyze the object, discover its impermanence, dismiss it, move on."],["Tantric view of impermanence","Through bodily ritual, one experiences impermanence in a crystallized form, within the world and within moments of sense experience."],["Transvaluation of impermanence","Through wabi-sabi, impermanence moves from a negative to a positive value."],["Kamakura Period as a \"Tantric Age\"","Two elements: (1) no access to the Buddha's body (mappō) and (2) war, societal chaos and decentralization (the Minamoto defeat the Taira, told in the Tale of Heike)."],["Mappō","The decline of the dharma after the Buddha's death: a dark age of chaos and despair in which society itself changes. The Kamakura wars seemed to confirm it."],["Tantra in the Kamakura","Extreme sensory intensity of war produces visceral feelings of impermanence, which become a point of departure for awakening; Tantra offers the power of protection (Hōichi the Earless)."],["Kamo no Chōmei","Born into a Shintō priestly family (1155–1216). Writes the Hōjōki in 1212: personal struggle, Buddhist impermanence, cosmopolitics. First half: natural and social disasters, with no difference between them. Second half: the solace of withdrawal from the capital."],["Zuihitsu (随筆)","\"Leisure writing\": the genre of Chōmei's Hōjōki and Yoshida Kenkō's Tsurezuregusa (Essays in Idleness)."],["What makes zuihitsu Buddhist?","(1) Impermanence, (2) decline of the dharma, (3) withdrawal from the world. Most crucial: the Tantric reshaping of impermanence as a bodily experience of awakening."],["Indian Tantra v. East Asian Buddhism","East Asia transmutes Tantric materiality from the visceral impermanence/decay of human bodies to the muted decay of object bodies: from a \"bloody aesthetic\" to a \"green aesthetic.\""],["Mono no aware (物の哀れ)","Analyzing the impermanence of a thing with a gaze of melancholic intensity, by meditating on non-animate, natural or rustic, weathered objects. Organic things are beautiful because they have \"the faint whiff of death.\""],["Wabi-sabi (侘び寂び)","To be forlorn, lost or forgotten, especially of an object; disrepair and decrepitude; the elegance and refinement of the decrepit, rotting object."],["Qualities that evoke mono no aware","Rusticity, simplicity, lack of ornamentation, earth tones, unevenness, imperfection."],["Receding human presence","In spaces where nature consumes the human, emotions normally directed at people are reserved for natural objects (e.g., the bamboo water pipe)."],["Spring wisteria as \"aid to meditation\"","The Buddha illuminates the practitioner's path through natural objects; nature as teacher of impermanence; natural objects as Buddhas."],["Daoism and the state","Private experience and cosmic speculation as a response to state overreach: the Daoist practitioner cuts out the imperial middleman and connects directly to the cosmos."],["Daoist aesthetics","(1) Anti-cosmopolitan, (2) anti-cosmopolitics as a lifestyle of withdrawal, (3) valorizing withdrawal through aesthetics."],["Dao De Jing","5th century BCE; \"Classic on the Way and its Virtues.\" The Dao (\"Way\") is an engine guiding the rhythm of the cosmos; the text is about harmonic union of individual and cosmos."],["The Daoist body","The body (microcosm) as cosmos (macrocosm): organs correspond to cosmic realities; the hermit lives on the cosmic mountain. The hidden Indian Tantric body is close enough to this body to be imported through it."],["Daoism on impermanence","Not negative; impermanence is celebrated. Nature de-centers the human ego and teaches impermanence; human figures fall away from the canvas."],["How Daoist materialism inflects Tantra","Materialism: the natural as an extension of the body. De-centering political space and bodies by centering on natural objects. Buddhist element: natural objects in a state of decay."]],"sa":[],"quiz":[["Mainstream Buddhism treats impermanence as:",["A negative value and a reason to distrust sensory experience","Something to celebrate","A Daoist virtue","A Tantric deity"],0,"Mainstream practice analyzes an object, finds it impermanent, and dismisses it.||Japanese Buddhism, p. 3"],["Through wabi-sabi, impermanence moves:",["From a negative to a positive value","From a positive to a negative value","From the body to the state","From Japan to India"],0,"This is the East Asian transvaluation of impermanence.||Japanese Buddhism, p. 4"],["What two elements make the Kamakura Period a \"Tantric Age\"?",["No access to the Buddha's body, and war/societal chaos/decentralization","Strong central government and peace","New monasteries and lay donors","Daoist hermits and Confucian schools"],0,"Mappō and the Kamakura civil wars.||Japanese Buddhism, p. 2"],["Mappō refers to:",["The decline of the dharma after the Buddha's death","A Tantric fire ritual","A Daoist mountain","A type of zuihitsu"],0,"A dark age that the Kamakura wars seemed to confirm.||Japanese Buddhism, p. 10"],["In the Tale of Heike, the Minamoto defeat:",["The Taira","The Guptas","The Mauryas","The Chola"],0,"The struggle for control of the country in the Kamakura period.||Japanese Buddhism, p. 5"],["Kamo no Chōmei was born into:",["A Shintō priestly family","A samurai clan","A Brahmin lineage","A merchant family"],0,"He lived 1155–1216 and wrote the Hōjōki in 1212.||Japanese Buddhism, p. 13"],["The first half of the Hōjōki details:",["Natural and social disasters, with no difference between the two","The solace of life in the capital","A Tantric initiation","A love affair"],0,"The second half describes the solace of withdrawal from the capital.||Japanese Buddhism, p. 13"],["Zuihitsu means:",["Leisure writing","War chronicle","Sutra commentary","Temple architecture"],0,"The genre of the Hōjōki and Essays in Idleness.||Japanese Buddhism, p. 16"],["What is most crucial to East Asian concepts of impermanence?",["The Tantric reshaping of impermanence as a bodily experience of awakening","Closing the sense doors","Brahmanical purity rules","Rebirth in the heaven of the gods"],0,"Impermanence, decline of dharma and withdrawal matter, but the Tantric reshaping matters most.||Japanese Buddhism, p. 19"],["How does East Asian Buddhism transform Indian Tantric materiality?",["From a \"bloody aesthetic\" of decaying human bodies to a \"green aesthetic\" of muted decay in objects","From objects to human bodies","By banning images","By returning to the Vedas"],0,"Visceral decay becomes the muted decay of object bodies.||Japanese Buddhism, pp. 20–21"],["Mono no aware is best described as:",["A gaze of melancholic intensity toward the impermanence of a thing","A Tantric deity","Joy in wealth and ornament","The rains retreat"],0,"It focuses on natural or rustic, weathered objects.||Japanese Buddhism, p. 22"],["Which is NOT a quality that evokes mono no aware?",["Rusticity","Unevenness","Earth tones","Rich ornamentation"],3,"Lack of ornamentation is on the list.||Japanese Buddhism, p. 24"],["How does Daoism view impermanence?",["As something to celebrate","As a reason to distrust the world","As a Brahmin ritual","As an illusion"],0,"Nature de-centers the human ego and teaches impermanence.||Japanese Buddhism, p. 52"],["\"Dao De Jing\" means:",["Classic on the Way and its Virtues","Essays in Idleness","Record of a Ten-Foot-Square Hut","Lotus Sutra"],0,"Daoist thought begins with it in the 5th century BCE.||Japanese Buddhism, p. 36"]]},{"id":"kt2","name":"Key Terms 7–12","full":"Key Terms, Weeks 7–12 (master list)","cards":[["Vinaya (vs. dharma)","Vinaya is the disciplinary rules the Buddha established; dharma is his teaching. Together they are \"the Buddha's teaching and the disciplinary rules that he has established.\""],["Saṃgha","A community that early Buddhists organized themselves into, often referring only to the celibate monastic order. First records of the monastic institution date to the 3rd century BCE (Aśokan inscriptions, 260 BCE)."],["Lifestyle of wandering","The primary monastic way of life in Mainstream Buddhism: wandering and begging. The Buddha told the monks to spread out and teach the dharma on their own, so they were rarely around for laypeople."],["Rains retreat","Monks couldn't wander or beg in the monsoon, so the rainy season became a time for sustained meditation. Monastics had to live together, agree on rules and procedures, decide which rituals to observe, and interact more with lay supporters. Some stayed on after the monsoon ended."],["Dāna (giving)","The practice of laypeople giving to monastics with the thought of making merit. Lay donations \"change everything,\" turning monasteries into cities (Ajanta)."],["\"Mainstream\" v. Mahāyāna","Mainstream: one Buddha, learn from sutras, extinguish karma/end rebirth, an identifiable monastic institution, close the sense doors. Mahāyāna: no separate saṃgha, first known through Chinese sutra translations, multiple Buddhas and Buddha Fields, open/purify the sense doors."],["Karmatic v. nirvanic Buddhism","Karmatic: good deeds that come from the desire for a better rebirth; a focus on merit to attain better rebirths and eventually enlightenment. Nirvanic: deeds that come from non-greed, non-hate and non-delusion; linked to meditation, and produced by and productive of wisdom."],["Sutra","After the Buddha's death, one learns Buddhist concepts and lifestyle by reading or listening to sutras; the first records of Mahāyāna are sutra translations."],["Buddha relic as Buddha body","The Buddha's dead body/relics, enshrined in the stūpa, function as the Buddha's body; in the Lotus Sutra the stūpa is the body of the Buddha."],["Darśana","The sight of a teacher, master or deity, which could be (and can be) a liberating religious experience, sometimes sufficient in itself for enlightenment or salvation. In lecture: teaching as sight."],["Buddha Field / Pure Land","A hidden paradisiacal world generated by the psychophysical power of the Buddha's body, experienced by bodhisattvas with purified sense doors."],["Parinirvāṇa","Nirvana without \"karmic remainder\"; nirvana after death."],["Samādhi","Visions or single-pointed concentration of the mind; spiritual cultivation or cognitive perfection. In the Mahāyāna lecture: meditation as visualization practice, with Osto asking whether a samādhi is a psychological state or an actual place/realm."],["Stūpa","A memorial mound. Originally a funerary mound for the \"very special dead\"; in India, the burial mound of a seated śramaṇa holding relics, worshipped as the Buddha's body."],["Mandala, 2 definitions","(1) A representation of political realities, reshaped as a political ideal. (2) A ritual technology for manifesting the body of a Buddha/divine being."],["Brahmin and the caste system","Brahmins claim to inherit Vedic ritual but repackaged it as the caste system, a purity system used for social control. Castes: Brahmins, Kṣatriyas, Vaiśyas, Śūdras, Caṇḍālas."],["Outcaste / caṇḍāla in Tantra","Tribal peoples absorbed as impure. In Tantra they become masters over spaces of impurity (the charnel ground), sought out by rulers as sorcerers."],["Tantric body v. Mahāyāna ideal body v. Mainstream meditation","Mainstream: close the sense doors and \"unsee\" fantasies of identity. Mahāyāna: the Buddha's body as a space/womb you occupy, experienced through purified senses. Tantra: your own body as the hidden divine body; identify your senses with the deity's to experience the world as the Buddha, in this life."],["Kamakura Period as a Tantric Age","(1) No access to the Buddha's body. (2) War, societal chaos, decentralization."],["Mono no aware","A gaze of melancholic intensity toward the impermanence of particular objects, especially natural, rustic, weathered ones."],["Indian Tantra v. East Asian Buddhism","Indian Tantra dwells on the visceral decay of human bodies (a \"bloody aesthetic\"); East Asia shifts to the muted decay of objects (a \"green aesthetic\")."],["Daoism as a vessel for Tantra","Daoist materialism treats the natural as an extension of the body; it de-centers political space and bodies by centering on natural objects, and its hidden cosmic body is close to the Tantric body. The Buddhist element added: natural objects in decay."],["Putting Tantra in context: three views of nirvana","Mainstream: running away from saṃsāra. Mahāyāna: a hidden world, ignoring saṃsāra for a new sensory experience. Tantra: a hidden body that transfigures saṃsāra."]],"sa":[],"quiz":[["Vinaya (vs. dharma) refers to:",["The disciplinary rules the Buddha established","Only the Buddha's spoken teaching","Laypeople giving to monastics","A memorial mound"],0,"Dharma is the Buddha's teaching; vinaya is the disciplinary rules he established.||Key Terms 7–12, p. 1; Strong 3.1"],["Saṃgha refers to:",["The celibate monastic order","A lay donor","A Tantric deity","A funerary mound"],0,"A community early Buddhists organized themselves into, often only the celibate monastic order (Strong p. 291). First records date to the 3rd century BCE.||Key Terms 7–12, p. 1; Mahāyāna, p. 5"],["The lifestyle of wandering was:",["The primary monastic way of life in Mainstream Buddhism","A punishment for broken precepts","A Japanese hermit practice","Forbidden by the Buddha"],0,"The Buddha told monks to spread out and teach the dharma on their own (Strong 6.2).||Key Terms 7–12, p. 1; Mahāyāna, p. 6"],["Why did the rains retreat exist?",["You literally can't beg or wander during the monsoon","To celebrate the parinirvāṇa","To train Tantric gurus","To collect taxes"],0,"It became a time for sustained meditation, shared rules and more contact with lay supporters (Strong 6.2).||Key Terms 7–12, p. 1; Mahāyāna, p. 7"],["Dāna means:",["Giving","Meditation","Sight","Circle"],0,"Laypeople give to monastics with the thought of making merit (Strong 6.1.1).||Key Terms 7–12, p. 1; Mahāyāna, p. 10"],["Which describes Mahāyāna rather than Mainstream Buddhism?",["Only one Buddha, Gautama","Close the sense doors","Purify and open the sense doors to an awakened aesthetic experience","First recorded in Aśokan inscriptions"],2,"The other three describe Mainstream Buddhism.||Key Terms 7–12, p. 1; Mahāyāna, pp. 5, 59"],["Karmatic Buddhism is:",["Annihilating karma through proper seeing","For those not attempting nirvana; moralized karma aiming at better rebirth","The Tantric body","Visualizing the Pure Land"],1,"Karmatic deeds come from the desire for a better rebirth; nirvanic deeds come from non-greed, non-hate and non-delusion (Strong 4.2.1). Annihilating karma through proper seeing is nirvanic.||Key Terms 7–12, p. 1; Mahāyāna, p. 17"],["After the Buddha's death, how does one learn Buddhist concepts in Mainstream Buddhism?",["By reading or listening to sutras","Through Tantric initiation","By visiting the Pure Land","Through Daoist poetry"],0,"Sutras carry the teaching once the teacher is gone.||Key Terms 7–12, p. 1; Mahāyāna, p. 5"],["The Buddha's relics function as:",["The Buddha's body","Tax payments","Tantric weapons","Rains-retreat huts"],0,"Relics enshrined in the stūpa are treated as his body.||Key Terms 7–12, p. 1; Mahāyāna, pp. 25, 32"],["Darśana refers to:",["Teaching as sight","Giving","Leisure writing","The age of decline"],0,"Seeing a teacher, master or deity can be liberating, sometimes enough in itself for enlightenment (Strong 3.2).||Key Terms 7–12, p. 1; Mahāyāna, p. 21"],["The Buddha Field / Pure Land is generated by:",["The psychophysical power of the Buddha's body","The state's rice surplus","Brahmin rituals","Lay donations"],0,"Bodhisattvas with purified senses experience it.||Key Terms 7–12, p. 1; Mahāyāna, p. 48"],["Parinirvāṇa is:",["Nirvana without \"karmic remainder,\" after death","The rains retreat","A Pure Land","A mandala"],0,"The Buddha's final nirvana at death.||Key Terms 7–12, p. 1; Mahāyāna, p. 22"],["In the Mahāyāna lecture, samādhi is linked to:",["Meditation as visualization practice","Closing the sense doors","Begging","Caste purity"],0,"Osto defines samādhi as visions or single-pointed concentration of the mind: spiritual cultivation or cognitive perfection.||Key Terms 7–12, p. 1; Mahāyāna, pp. 34, 44"],["A stūpa was originally:",["A funerary mound for the \"very special dead\"","A monastery library","A Daoist hermitage","A royal court"],0,"Strong calls it a memorial mound (3.3); it held the relics of a seated śramaṇa.||Key Terms 7–12, p. 1; Mahāyāna, p. 27"],["What are the two definitions of a mandala?",["A political ideal, and a ritual technology for manifesting a Buddha's/deity's body","A funerary mound, and a relic","A sutra, and a teacher","A hut, and a vase"],0,"It maps both political power and the hidden tantric body.||Key Terms 7–12, p. 2; Tantra, p. 7"],["According to lecture, the caste system is best described as:",["A repackaging of ritual into a purity system of social control","A Buddhist monastic rule","A Daoist medical theory","A Japanese aesthetic"],0,"The Brahmins' list is general and not historically reliable.||Key Terms 7–12, p. 2; Tantra, pp. 24, 41"],["What role do caṇḍālas play in Tantric Buddhism?",["Masters over spaces of impurity, sought out as sorcerers","Royal tax collectors","Celibate monks","They have no role"],0,"Tantra reverses impurity into magical power.||Key Terms 7–12, p. 2; Tantra, p. 48"],["How is the Tantric body different from the Mahāyāna ideal and Mainstream meditation?",["Your own body is the hidden divine body, experienced by identifying your senses with the deity's","It closes the sense doors","It occupies the Buddha's body as a womb","It waits endless lifetimes"],0,"Closing the sense doors is Mainstream; occupying the Buddha's body as a womb is Mahāyāna.||Key Terms 7–12, p. 2; Tantra, pp. 6, 55"],["What two elements make the Kamakura Period a Tantric Age?",["No access to the Buddha's body, and war/societal chaos/decentralization","Peace and prosperity","New stūpas and lay giving","The rise of the Guptas"],0,"Mappō and the Kamakura civil wars.||Key Terms 7–12, p. 3; Japanese Buddhism, p. 2"],["Mono no aware is:",["A gaze of melancholic intensity toward the impermanence of objects","A Tantric goddess","A Brahmin caste","A rains retreat"],0,"It favors rustic, weathered, natural objects.||Key Terms 7–12, p. 3; Japanese Buddhism, p. 22"],["How does East Asian Buddhism differ from Indian Tantra?",["It moves from a \"bloody aesthetic\" of human bodies to a \"green aesthetic\" of decaying objects","It rejects impermanence","It closes the sense doors","It returns to Vedic sacrifice"],0,"Visceral decay becomes muted decay.||Key Terms 7–12, p. 3; Japanese Buddhism, pp. 20–21"],["Which element of Daoism made it a vessel for Tantric Buddhism?",["A materialism that treats the natural as an extension of the body","A strict caste system","Rejection of the body","Monastic celibacy"],0,"Its hidden cosmic body is close to the Tantric body.||Key Terms 7–12, p. 3; Japanese Buddhism, pp. 44, 54"],["In \"Putting Tantric Buddhism in Context,\" Mainstream nirvana is:",["Running away from saṃsāra","A hidden world","A hidden body","A Pure Land"],0,"Mahāyāna is the hidden world; Tantra is the hidden body.||Key Terms 7–12, p. 4; Tantra, p. 6"]]}];
+
+const $ = s => document.querySelector(s);
+const stage = $("#stage");
+let selected = new Set(S.map(s=>s.id));
+let mode = "quiz";
+let deck = [], i = 0, score = 0, answered = false, missed = [];
+let cards = [], ci = 0, known = new Set();
+let sa = [], si = 0, marks = [];
+const fmt = n => Number.isInteger(n)? String(n) : n.toFixed(1);
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function renderChips(){
+  const box=$("#sections"); box.innerHTML="";
+  S.forEach(s=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.title=s.full;
+    b.setAttribute("aria-pressed",selected.has(s.id));
+    const n = mode==="quiz"? s.quiz.length : mode==="short"? s.sa.length : s.cards.length;
+    b.innerHTML=esc(s.name)+' <span class="n">'+n+'</span>';
+    b.onclick=()=>{selected.has(s.id)?selected.delete(s.id):selected.add(s.id); renderChips(); start();};
+    box.appendChild(b);
+  });
+}
+function chosen(){return S.filter(s=>selected.has(s.id))}
+
+function start(){
+  if(mode==="quiz"){
+    deck = shuffle(chosen().flatMap(s=>s.quiz.map(q=>{const o=q[1].map((t,k)=>({t,c:k===q[2],p:(q[5]||[]).includes(k)}));return {s:s.name,p:q[0],o:q[4]?o:shuffle(o),e:q[3],fixed:!!q[4]}})));
+    i=0;score=0;missed=[];answered=false;renderQuiz();
+  } else if(mode==="short"){
+    sa = shuffle(chosen().flatMap(s=>s.sa.map(x=>({s:s.name,p:x[0],a:x[1],src:x[2]}))));
+    si=0;marks=[];renderShort();
+  } else {
+    cards = shuffle(chosen().flatMap(s=>s.cards.map(c=>({s:s.name,f:c[0],b:c[1]}))));
+    ci=0;known=new Set();renderCard();
+  }
+}
+function emptyMsg(){stage.innerHTML='<div class="empty">Select at least one section above to begin.</div>'}
+
+function renderQuiz(){
+  if(!deck.length) return emptyMsg();
+  if(i>=deck.length) return renderScore();
+  const q=deck[i];
+  stage.innerHTML=`
+    <div class="meta"><span>Question ${i+1} of ${deck.length}</span><span>${esc(q.s)}</span><span>Score ${fmt(score)}</span></div>
+    <div class="bar"><i style="width:${(i/deck.length)*100}%"></i></div>
+    <h2 class="q">${esc(q.p)}</h2>
+    <div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+    <div id="fb"></div>
+    <div class="actions"><button class="btn primary" id="next" type="button" disabled>${i+1===deck.length?"See score":"Next"}</button></div>`;
+  answered=false;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $("#next").onclick=()=>{i++;renderQuiz()};
+}
+function answer(k){
+  if(answered) return; answered=true;
+  const q=deck[i]; const ok=q.o[k].c, part=q.o[k].p;
+  if(ok) score++; else if(part){score+=0.5; missed.push(q)} else missed.push(q);
+  stage.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true; if(q.o[j].c) b.classList.add("right"); else if(j===k) b.classList.add(part?"partial":"wrong");});
+  const [ex,src]=q.e.split("||");
+  $("#fb").innerHTML=`<div class="explain"><b>${ok?"Correct.":part?"Partially correct (half point).":"Not quite."}</b>${esc(ex)}${src?`<div class="cite">Source: ${esc(src)}</div>`:""}</div>`;
+  const n=$("#next"); n.disabled=false; n.focus();
+  stage.querySelector(".meta span:last-child").textContent="Score "+fmt(score);
+}
+function renderScore(){
+  const pct=Math.round(score/deck.length*100);
+  stage.innerHTML=`
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="score"><div class="label">Your score</div><div class="big">${fmt(score)}/${deck.length}</div><div class="src">${pct}% correct</div></div>
+    ${missed.length?`<div class="label">Review what you missed</div><div class="missed">${missed.map(q=>`<div><b>${esc(q.p)}</b>${esc(q.o.find(o=>o.c).t)}</div>`).join("")}</div>`:`<div class="empty">Perfect run. Try another section.</div>`}
+    <div class="actions">${missed.length?'<button class="btn" id="retryMissed" type="button">Retry missed only</button>':''}<button class="btn primary" id="again" type="button">Restart</button></div>`;
+  $("#again").onclick=start;
+  const r=$("#retryMissed"); if(r) r.onclick=()=>{deck=shuffle(missed.map(q=>({...q,o:q.fixed?q.o:shuffle(q.o)})));i=0;score=0;missed=[];renderQuiz()};
+}
+
+function renderCard(){
+  if(!cards.length) return emptyMsg();
+  const c=cards[ci];
+  stage.innerHTML=`
+    <div class="meta"><span>Card ${ci+1} of ${cards.length}</span><span>${esc(c.s)}</span><span>Known ${known.size}</span></div>
+    <div class="bar"><i style="width:${((ci+1)/cards.length)*100}%"></i></div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
+      <div class="card-in">
+        <div class="face front"><div class="term">${esc(c.f)}</div><div class="hint">Tap to flip</div></div>
+        <div class="face back"><div class="src">${esc(c.f)}</div><div class="def">${esc(c.b)}</div></div>
+      </div>
+    </div>
+    <div class="actions split">
+      <button class="btn" id="prev" type="button" ${ci===0?"disabled":""}>← Back</button>
+      <div class="actions">
+        <button class="btn" id="again2" type="button">Still learning</button>
+        <button class="btn primary" id="know" type="button">${known.has(ci)?"Known ✓":"I know this"}</button>
+      </div>
+    </div>`;
+  const card=$("#card");
+  card.onclick=()=>card.classList.toggle("flipped");
+  $("#prev").onclick=()=>{ci=Math.max(0,ci-1);renderCard()};
+  $("#know").onclick=()=>{known.add(ci);nextCard()};
+  $("#again2").onclick=()=>{known.delete(ci);nextCard()};
+}
+function nextCard(){
+  if(ci<cards.length-1){ci++;renderCard();return}
+  const left=cards.filter((_,k)=>!known.has(k));
+  stage.innerHTML=`<div class="score"><div class="label">Deck finished</div><div class="big">${known.size}/${cards.length}</div><div class="src">cards marked known</div></div>
+    <div class="actions">${left.length?'<button class="btn" id="studyLeft" type="button">Study the '+left.length+' still learning</button>':''}<button class="btn primary" id="again3" type="button">Restart deck</button></div>`;
+  $("#again3").onclick=start;
+  const sl=$("#studyLeft"); if(sl) sl.onclick=()=>{cards=shuffle(left);ci=0;known=new Set();renderCard()};
+}
+
+function renderShort(){
+  if(!sa.length) return stage.innerHTML='<div class="empty">'+(chosen().length?'No short-answer questions in the selected sections.':'Select at least one section above to begin.')+'</div>';
+  if(si>=sa.length) return renderShortScore();
+  const x=sa[si];
+  stage.innerHTML=`
+    <div class="meta"><span>Question ${si+1} of ${sa.length}</span><span>${esc(x.s)}</span><span>Correct ${marks.filter(m=>m.g==="good").length}</span></div>
+    <div class="bar"><i style="width:${(si/sa.length)*100}%"></i></div>
+    <h2 class="q">${esc(x.p)}</h2>
+    <label class="label" for="saInput">Your answer</label>
+    <textarea class="answer-box" id="saInput" placeholder="Type your answer, then check it against the model answer."></textarea>
+    <div id="saReveal"></div>
+    <div class="actions" id="saActions"><button class="btn primary" id="showAns" type="button">Show answer</button></div>`;
+  $("#showAns").onclick=revealShort;
+}
+function revealShort(){
+  const x=sa[si];
+  $("#saInput").readOnly=true;
+  $("#saReveal").innerHTML=`<div class="model"><b>Model answer</b>${esc(x.a)}<div class="cite">Source: ${esc(x.src)}</div></div>`;
+  $("#saActions").outerHTML=`<div class="grade"><span class="src" style="align-self:center">How did you do?</span><button class="btn g-miss" type="button" data-g="miss">Incorrect</button><button class="btn g-part" type="button" data-g="part">Partial</button><button class="btn g-good" type="button" data-g="good">Correct</button></div>`;
+  stage.querySelectorAll(".grade button").forEach(b=>b.onclick=()=>{marks.push({x:sa[si],g:b.dataset.g});si++;renderShort()});
+}
+function renderShortScore(){
+  const c=g=>marks.filter(m=>m.g===g).length;
+  const redo=marks.filter(m=>m.g!=="good");
+  stage.innerHTML=`
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="score"><div class="label">Short answer results</div>
+      <div class="tally"><span><strong>${c("good")}</strong>Correct</span><span><strong>${c("part")}</strong>Partial</span><span><strong>${c("miss")}</strong>Incorrect</span></div></div>
+    ${redo.length?`<div class="label">Review these</div><div class="missed">${redo.map(m=>`<div><b>${esc(m.x.p)}</b>${esc(m.x.a)}</div>`).join("")}</div>`:`<div class="empty">You got every one. Try another section.</div>`}
+    <div class="actions">${redo.length?'<button class="btn" id="saRetry" type="button">Retry incorrect and partial</button>':''}<button class="btn primary" id="saAgain" type="button">Restart</button></div>`;
+  $("#saAgain").onclick=start;
+  const r=$("#saRetry"); if(r) r.onclick=()=>{sa=shuffle(redo.map(m=>m.x));si=0;marks=[];renderShort()};
+}
+
+function setMode(m){
+  mode=m;
+  $("#modeQuiz").setAttribute("aria-pressed",m==="quiz");
+  $("#modeCards").setAttribute("aria-pressed",m==="cards");
+  $("#modeShort").setAttribute("aria-pressed",m==="short");
+  renderChips(); start();
+}
+$("#modeQuiz").onclick=()=>setMode("quiz");
+$("#modeCards").onclick=()=>setMode("cards");
+$("#modeShort").onclick=()=>setMode("short");
+$("#restart").onclick=start;
+$("#selAll").onclick=()=>{selected=new Set(S.map(s=>s.id));renderChips();start()};
+$("#selNone").onclick=()=>{selected=new Set();renderChips();start()};
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA") return;
+  if(mode==="quiz"){
+    if(["1","2","3","4","5"].includes(e.key)&&!answered&&deck[i]&&+e.key<=deck[i].o.length){answer(+e.key-1)}
+    else if(e.key==="Enter"&&answered){const n=$("#next");if(n){e.preventDefault();n.click()}}
+  } else if(cards.length){
+    if(e.key===" "){const c=$("#card");if(c){e.preventDefault();c.classList.toggle("flipped")}}
+    else if(e.key==="ArrowRight"){if(ci<cards.length-1){ci++;renderCard()}}
+    else if(e.key==="ArrowLeft"){if(ci>0){ci--;renderCard()}}
+  }
+});
+
+// Start with one section so the first view is focused; user can add more.
+selected=new Set(["mah"]);
+renderChips(); start();
+</script>
+
+</body></html>
